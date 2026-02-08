@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Layout</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Layout container */
+        .container {
+            display: grid;
+            grid-template-areas:
+                "header header"
+                "sidebar main"
+                "footer footer";
+            grid-template-columns: 1fr 3fr;
+            grid-template-rows: auto 1fr auto;
+            min-height: 100vh;
+        }
+
+        header {
+            grid-area: header;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        aside {
+            grid-area: sidebar;
+            background-color: #f4f4f4;
+            padding: 15px;
+        }
+
+        main {
+            grid-area: main;
+            padding: 15px;
+        }
+
+        footer {
+            grid-area: footer;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Mobile layout */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-areas:
+                    "header"
+                    "main"
+                    "sidebar"
+                    "footer";
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>My Website</h1>
+        </header>
+
+        <aside>
+            <h2>Sidebar</h2>
+            <p>Navigation links or extra info</p>
+        </aside>
+
+        <main>
+            <h2>Main Content</h2>
+            <p>This is the main content area.</p>
+        </main>
+
+        <footer>
+            <p>© 2026 My Website</p>
+        </footer>
+    </div>
+
+</body>
+</html>

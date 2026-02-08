@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Quiz App</title>
+</head>
+<body>
+
+    <h2 id="question"></h2>
+
+    <form id="quizForm">
+        <input type="radio" name="answer" value="0">
+        <span id="opt0"></span><br><br>
+
+        <input type="radio" name="answer" value="1">
+        <span id="opt1"></span><br><br>
+
+        <input type="radio" name="answer" value="2">
+        <span id="opt2"></span><br><br>
+    </form>
+
+    <button onclick="nextQuestion()">Next</button>
+
+    <script>
+        const quiz = [
+            {
+                q: "HTML stands for?",
+                options: [
+                    "Hyper Text Markup Language",
+                    "High Text Machine Language",
+                    "Hyper Tool Multi Language"
+                ],
+                ans: 0
+            },
+            {
+                q: "Which language is used for styling?",
+                options: ["HTML", "CSS", "JavaScript"],
+                ans: 1
+            },
+            {
+                q: "JavaScript is used for?",
+                options: ["Structure", "Styling", "Interactivity"],
+                ans: 2
+            }
+        ];
+
+        let index = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            document.getElementById("question").innerText = quiz[index].q;
+            document.getElementById("opt0").innerText = quiz[index].options[0];
+            document.getElementById("opt1").innerText = quiz[index].options[1];
+            document.getElementById("opt2").innerText = quiz[index].options[2];
+            document.getElementById("quizForm").reset();
+        }
+
+        function nextQuestion() {
+            let selected = document.querySelector('input[name="answer"]:checked');
+
+            if (selected === null) {
+                alert("Please select an answer!");
+                return;
+            }
+
+            if (parseInt(selected.value) === quiz[index].ans) {
+                score++;
+            }
+
+            index++;
+
+            if (index < quiz.length) {
+                loadQuestion();
+            } else {
+                document.body.innerHTML =
+                    "<h2>Quiz Completed</h2>" +
+                    "<p>Your Score: " + score + " / " + quiz.length + "</p>";
+            }
+        }
+
+        loadQuestion();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Amazon Product Clone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #eaeded;
+        }
+
+        header {
+            background: #131921;
+            color: white;
+            padding: 12px;
+            font-size: 20px;
+        }
+
+        .container {
+            display: flex;
+            background: white;
+            margin: 20px;
+            padding: 20px;
+            gap: 30px;
+        }
+
+        img {
+            width: 250px;
+        }
+
+        .details h2 {
+            margin-top: 0;
+        }
+
+        .price {
+            color: #B12704;
+            font-size: 22px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px;
+            width: 200px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .cart {
+            background: #ffd814;
+        }
+
+        .buy {
+            background: #ffa41c;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            background: #232f3e;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    Amazon Clone
+</header>
+
+<div class="container">
+    <img src="C:\Users\Varun Athre.VARUN\Downloads\hp1.jpg" alt="Product Image">
+
+    <div class="details">
+        <h2>Wireless Bluetooth Headphone</h2>
+        <p>Brand: VarunX</p>
+
+        <div class="price">₹1,999</div>
+
+        <p>Noise Cancellation<br>
+           Long Battery Life<br>
+           Comfortable Fit</p>
+
+        <button class="cart" onclick="addToCart()">Add to Cart</button><br>
+        <button class="buy" onclick="buyNow()">Buy Now</button>
+    </div>
+</div>
+
+<footer>
+    © 2026 Amazon Clone
+</footer>
+
+<script>
+    function addToCart() {
+        alert("Product added to cart!");
+    }
+
+    function buyNow() {
+        alert("Proceeding to checkout...");
+    }
+</script>
+
+</body>
+</html>
